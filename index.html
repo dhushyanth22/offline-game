@@ -1,57 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080a0f">
-  <meta name="description" content="Pixel Heist: The Awakening — an offline top-down stealth game.">
-  <title>PIXEL HEIST — The Awakening</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080a0f"><meta name="description" content="Pixel Heist — an offline top-down stealth adventure.">
+  <title>PIXEL HEIST — The Awakening</title><link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Pixel Heist home"><span class="brand-mark">PH</span><span>PIXEL <b>HEIST</b></span></a>
-      <div class="top-actions"><span class="offline-tag"><i></i> OFFLINE READY</span><button id="sound-button" class="icon-button" aria-label="Toggle sound">♫</button></div>
-    </header>
-
-    <section id="menu-screen" class="screen menu-screen">
-      <div class="menu-copy">
-        <p class="eyebrow">A STEALTH ADVENTURE · STORY 01</p>
-        <h1>THE ART OF<br><em>DISAPPEARING.</em></h1>
-        <p class="lead">One key. One way out. Don't let them see you.</p>
-        <button id="start-button" class="primary-button">START MISSION <span>↗</span></button>
-        <p class="micro-copy">MISSION 01 — THE AWAKENING <span>•</span> 5–8 MIN</p>
-      </div>
-      <div class="menu-art" aria-hidden="true"><div class="art-grid"></div><div class="moon"></div><div class="city city-back"></div><div class="city city-front"></div><div class="art-person"></div><div class="art-caption">UNKNOWN DISTRICT / 02:17 AM</div></div>
-      <div class="menu-footer"><span>© PIXEL HEIST</span><span>STAY INVISIBLE.</span><span>BUILD 0.1.0</span></div>
+  <main class="app">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-icon">PH</span> PIXEL <b>HEIST</b></a><div class="top-actions"><span class="offline"><i></i> OFFLINE READY</span><button id="sound-toggle" class="small-button" aria-label="Toggle sound">♫</button></div></header>
+    <section id="menu-screen" class="screen menu">
+      <div class="menu-copy"><p class="eyebrow">A STEALTH ADVENTURE · STORY 01</p><h1>THE ART OF<br><em>DISAPPEARING.</em></h1><p class="lead">One key. One way out. Don't let them see you.</p>
+        <button id="new-game" class="primary">NEW GAME <span>↗</span></button><button id="continue-game" class="secondary">CONTINUE</button>
+        <p class="micro">MISSION 01 — THE AWAKENING <span>•</span> OFFLINE SINGLE PLAYER</p>
+      </div><div class="city-art" aria-hidden="true"><div class="moon"></div><div class="skyline"></div><div class="rain"></div><div class="city-caption">UNKNOWN DISTRICT / 02:17 AM</div></div>
+      <div class="menu-bottom"><span>PIXEL HEIST</span><span>STAY INVISIBLE.</span><span>BUILD 0.2.0</span></div>
     </section>
-
-    <section id="intro-screen" class="screen overlay-screen hidden">
-      <p class="eyebrow">INCOMING TRANSMISSION</p><div class="terminal-mark">▰ <span>OLD MONITOR · SIGNAL FOUND</span></div>
-      <div id="intro-line" class="intro-line">You're awake.</div>
-      <p class="intro-sub">A message from an unknown contact.</p>
-      <div class="overlay-actions"><button id="intro-next" class="primary-button">CONTINUE ↗</button><button id="skip-intro" class="text-button">SKIP INTRO</button></div>
-    </section>
-
+    <section id="intro-screen" class="screen overlay hidden"><p class="eyebrow">INCOMING TRANSMISSION</p><div class="terminal">▰ <span>UNKNOWN CONTACT · ENCRYPTED</span></div><h2 id="intro-text">You're awake.</h2><p id="intro-sub" class="muted">A message from an unknown contact.</p><div class="actions"><button id="intro-next" class="primary">CONTINUE ↗</button><button id="skip-intro" class="secondary">SKIP INTRO</button></div></section>
     <section id="game-screen" class="screen game-screen hidden">
-      <div class="mission-bar"><div><p class="eyebrow">MISSION 01 / THE AWAKENING</p><strong id="objective-text">Find the access key</strong></div><div class="mission-stats"><span>TIME <b id="timer">00:00</b></span><span>AREA <b id="area-name">WAKING ROOM</b></span><button id="pause-button" class="icon-button" aria-label="Pause">Ⅱ</button></div></div>
-      <div class="game-frame"><canvas id="game-canvas" width="960" height="600" aria-label="Pixel Heist game area"></canvas>
-        <div class="game-alert" id="alert-text">SIGNAL LOST</div>
-        <div class="interaction-hint" id="interaction-hint">E · INTERACT</div>
-        <div class="pause-overlay hidden" id="pause-overlay"><p class="eyebrow">MISSION PAUSED</p><h2>TAKE A BREATH.</h2><button id="resume-button" class="primary-button">RESUME ↗</button><button id="restart-button" class="text-button">RESTART MISSION</button></div>
-      </div>
-      <div class="hud-bottom"><div class="stealth-panel"><span>STEALTH</span><div class="meter"><i id="stealth-meter"></i></div><b id="stealth-label">HIDDEN</b></div><div class="objective-list"><span id="key-status">○ ACCESS KEY</span><span id="power-status">○ SECURITY POWER</span><span id="exit-status">○ ESCAPE</span></div><div class="hud-note">WASD MOVE · SHIFT SNEAK · E INTERACT</div></div>
-      <div class="mobile-controls" aria-label="Touch movement controls"><button data-key="up">▲</button><div><button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button></div><button data-key="sneak" class="sneak-button">SNEAK</button><button data-key="interact" class="sneak-button">USE</button></div>
+      <div class="mission-header"><div><p class="eyebrow">MISSION 01 / THE AWAKENING</p><strong id="objective">Find the access key in storage</strong></div><div class="stats"><span>TIME <b id="timer">00:00</b></span><span>AREA <b id="area">WAKING ROOM</b></span><button id="pause" class="small-button" aria-label="Pause">Ⅱ</button></div></div>
+      <div class="canvas-wrap"><canvas id="game" width="960" height="600" aria-label="Pixel Heist game world"></canvas><div id="notice" class="notice"></div><div id="prompt" class="prompt"></div><div id="pause-panel" class="pause-panel hidden"><p class="eyebrow">MISSION PAUSED</p><h2>TAKE A BREATH.</h2><button id="resume" class="primary">RESUME</button><button id="restart" class="secondary">RESTART MISSION</button><button id="to-menu" class="secondary">MAIN MENU</button></div></div>
+      <div class="hud"><div class="stealth"><span>STEALTH</span><div class="meter"><i id="meter"></i></div><b id="stealth-label">HIDDEN</b></div><div class="objectives"><span id="key-objective">○ ACCESS KEY</span><span id="power-objective">○ POWER</span><span id="exit-objective">○ ESCAPE</span><span id="chip-objective">○ DATA CHIP</span></div><div class="controls-hint">WASD MOVE · SHIFT RUN · CTRL SNEAK · E USE</div></div>
+      <div class="touch-controls"><div class="dpad"><button data-control="up">▲</button><button data-control="left">◀</button><button data-control="down">▼</button><button data-control="right">▶</button></div><div class="touch-actions"><button data-control="sneak">SNEAK</button><button data-control="run">RUN</button><button data-control="interact">USE</button></div></div>
     </section>
-
-    <section id="result-screen" class="screen overlay-screen hidden">
-      <p class="eyebrow" id="result-eyebrow">MISSION COMPLETE</p><div class="result-grade" id="result-grade">A</div><h2 id="result-title">YOU ESCAPED THE HIDEOUT.</h2><p id="result-copy" class="lead">The city swallowed your footsteps.</p>
-      <div class="result-stats"><span>TIME <b id="result-time">00:00</b></span><span>DETECTIONS <b id="result-detections">0</b></span><span>COLLECTIBLE <b id="result-collectible">NO</b></span></div>
-      <div class="overlay-actions"><button id="replay-button" class="primary-button">REPLAY MISSION ↗</button><button id="home-button" class="text-button">MAIN MENU</button></div>
-    </section>
-    <footer class="global-footer"><span>AN OFFLINE PIXEL-ART STEALTH GAME</span><span>NO TRACKING · NO ACCOUNT · JUST PLAY</span></footer>
-  </main>
-  <script type="module" src="src/game.js"></script>
-</body>
-</html>
+    <section id="result-screen" class="screen overlay hidden"><p id="result-kicker" class="eyebrow">MISSION COMPLETE</p><div id="grade" class="grade">A</div><h2 id="result-title">YOU ESCAPED THE HIDEOUT.</h2><p id="result-copy" class="muted">The city swallowed your footsteps.</p><div class="result-stats"><span>TIME <b id="result-time">00:00</b></span><span>DETECTIONS <b id="result-detections">0</b></span><span>COLLECTIBLE <b id="result-chip">NO</b></span></div><div class="actions"><button id="replay" class="primary">REPLAY MISSION ↗</button><button id="result-menu" class="secondary">MAIN MENU</button></div></section>
+    <footer class="footer"><span>AN OFFLINE PIXEL-ART STEALTH GAME</span><span>NO ACCOUNT · JUST PLAY</span></footer>
+  </main><script type="module" src="src/main.js"></script>
+</body></html>
