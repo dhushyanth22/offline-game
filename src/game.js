@@ -20,17 +20,17 @@ export class Game{
   advanceIntro(){this.introIndex++;if(this.introIndex<this.introLines.length)$("intro-text").textContent=this.introLines[this.introIndex];else this.start();}
   start(){
     this.stop();this.level=this.levels.load();this.player=new Player(this.level.spawn.x,this.level.spawn.y);this.guard=new Guard(this.level.guardRoute);this.stealth=new StealthSystem();this.camera=new Camera(this.canvas.width,this.canvas.height,this.level.width,this.level.height);
-    this.level.camera.enabled=true;this.state={key:false,power:false,chip:false};this.elapsed=0;this.paused=false;this.noticeTimer=0;this.objective="Find the access key in storage";this.last=performance.now();this.running=true;
+    this.level.camera.enabled=true;this.solids=[...this.level.walls,...this.level.props.map(p=>({x:p.x,y:p.y,w:p.w,h:p.h}))];this.state={key:false,power:false,chip:false};this.elapsed=0;this.paused=false;this.noticeTimer=0;this.objective="Find the access key in storage";this.last=performance.now();this.running=true;
     $("pause-panel").classList.add("hidden");this.showScreen("game-screen");this.notice(this.objective);requestAnimationFrame(this.loop);
   }
   stop(){this.running=false;}
   togglePause(){if(!this.running)return;this.paused=!this.paused;$("pause-panel").classList.toggle("hidden",!this.paused);if(!this.paused)this.last=performance.now();}
   notice(message){$("notice").textContent=message;$("notice").classList.add("visible");this.noticeTimer=2;this.audio.play(740,.07);}
   update(dt){
-    this.elapsed+=dt;this.player.update(dt,this.input,this.level.walls);
-    const result=this.stealth.update(dt,this.player,this.guard,this.level.camera,this.level.walls);
-    this.guard.update(dt,this.player,this.level.walls,this.stealth.value);
-    if(this.input.justPressed("e"))this.interact();
+    this.elapsed+=dt;this.player.update(dt,this.input,this.solids);this.level.camera.angle=Math.sin(this.elapsed*1.1)*0.55;
+    const result=this.stealth.update(dt,this.player,this.guard,this.level.camera,this.solids);
+    this.guard.update(dt,this.player,this.solids,this.stealth.value);
+    if(this.input.justPressed("e")||this.input.justPressed("interact"))this.interact();
     if(!this.state.key&&Math.hypot(this.player.x-this.level.key.x,this.player.y-this.level.key.y)<25){this.state.key=true;this.objective="Reach the electrical room";this.notice("ACCESS KEY ACQUIRED");}
     if(!this.state.chip&&Math.hypot(this.player.x-this.level.chip.x,this.player.y-this.level.chip.y)<23){this.state.chip=true;this.notice("HIDDEN DATA CHIP FOUND");}
     if(result.caught){this.finish(false);return;}
